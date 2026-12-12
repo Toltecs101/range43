@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>Range 43 · Breakwater</title>
+<meta name="description" content="Play Range 43 in your browser. Hold the docks in 6v6 Relay, take on Team Deathmatch, or play the solo mission Last Light.">
+<meta name="theme-color" content="#081521">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Range 43">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="harbor.webp" fetchpriority="high">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link href="fonts.css" rel="stylesheet">
+<link href="ui.css?v=surge" rel="stylesheet">
+
+<div id="device-alert" hidden style="position:fixed;inset:0;background:#09121c;color:white;z-index:100;display:grid;place-items:center;padding:24px;text-align:center"><div id="recovering">Graphics interrupted. Restoring the game…</div>
+<section id="no-webgl" hidden>
+  <div class="kicker">Breakwater / Port District</div>
+  <h2>RANGE <span>43</span></h2>
+  <p>This browser couldn’t start WebGL. Open the link in Safari, Chrome or Edge with graphics acceleration enabled.</p>
+  <div><button class="btn primary" id="reload-game">Try again</button><a href="./trailer.html" class="btn">Trailer</a><a class="btn" href="https://github.com/Toltecs101/range43">Source code</a></div><a class="r43-follow" href="https://x.com/That1AiGuy" aria-label="Follow @That1AiGuy on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2h3.2l-7.2 8.3L23.4 22h-6.6l-5.2-7-6.2 7H2.1l7.9-9L1.8 2h6.8l4.7 6.3zm-1 18h1.9L7.6 3.9H5.5z" fill="currentColor"/></svg><span>Follow</span> <b>@That1AiGuy</b></a>
+</section>
+</div>
+<div id="game"></div>
+<div id="touch"></div>
+
+<div class="hud" id="hud-mode">Free range</div>
+<div class="hud" id="hud-top">
+  <div class="stat"><b id="t-score">0</b><span>Score</span></div>
+  <div class="stat" id="stat-time" hidden><b id="t-time">45.0</b><span>Time</span></div>
+  <div class="stat"><b id="t-acc">–</b><span>Hits</span></div>
+</div>
+<button id="btn-pause" aria-label="Pause" hidden></button>
+<div class="hud" id="hud-ammo"><div id="ammo-wpn">G43</div><div id="ammo-num">6<small>+1</small></div><div id="pips"></div><div id="ammo-hint"></div></div>
+<div id="scope"><div id="scope-in"><i class="sh"></i><i class="sv"></i><i class="sd"></i><b class="sm"></b><b class="sn"></b></div></div>
+<div id="xhair"><i class="h" style="left:-15px"></i><i class="h" style="left:6px"></i><i class="v" style="top:-15px"></i><i class="v" style="top:6px"></i><i class="dot"></i></div>
+<div id="hitm"><i style="transform:rotate(45deg) translateX(-11px)"></i><i style="transform:rotate(-45deg) translateX(-11px)"></i><i style="transform:rotate(45deg) translateX(11px)"></i><i style="transform:rotate(-45deg) translateX(11px)"></i></div>
+<div class="hud" id="flash-msg"></div>
+<div id="pops"></div>
+
+<div id="stick"><div id="knob"></div><div id="stick-label">Move</div></div>
+<button class="pad" id="btn-fire" aria-label="Fire"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="15"/><path d="M24 3v12M24 33v12M3 24h12M33 24h12"/></svg></button>
+<button class="pad" id="btn-ads" aria-label="Aim down sights">Aim</button>
+<button class="pad" id="btn-reload" aria-label="Reload">Reload</button>
+<button class="pad" id="btn-inspect" aria-label="Inspect the gun">Inspect</button>
+<button class="pad" id="btn-swap" aria-label="Switch weapon" disabled>AKM</button>
+<button class="pad" id="btn-slide" aria-label="Slide while sprinting">Slide</button>
+<button class="pad" id="btn-check" aria-label="Mag and chamber check" hidden>Check</button>
+<button class="pad" id="btn-camo" aria-label="Change camo">Camo</button>
+<button class="pad" id="btn-board" aria-label="Scoreboard" hidden>Score</button>
+<button class="pad" id="btn-more" aria-label="More actions: inspect, check, camo" aria-expanded="false">•••</button>
+<div id="count" hidden></div>
+<div class="hud" id="m-obj" hidden><b id="m-obj-t"></b><span id="m-obj-s"></span></div>
+<div class="hud" id="m-armor" hidden><i></i><i></i><i></i><span>Plates</span></div>
+<div class="hud" id="m-streak" hidden><b id="m-streak-n">×2</b><span>Streak</span></div>
+<div class="hud" id="m-split" hidden></div>
+<div class="hud" id="m-radio" hidden><span id="m-radio-who"></span><p id="m-radio-t"></p></div>
+<div class="hud" id="m-card" hidden><b id="m-card-t"></b><span id="m-card-s"></span></div>
+<div id="m-hurt"></div>
+<div class="hud" id="n-hp" hidden><div id="n-hp-bar"><i></i></div><span>Health</span></div>
+
+<div class="hud" id="medal"><i>✦</i><strong></strong><span></span></div><div id="op-confirm" class="hud"><b></b><span></span></div>
+<div class="overlay" id="menu">
+  <div class="op-hero" aria-hidden="true"></div>
+  <div class="op-layout">
+    <header class="op-head">
+      <div class="op-location"><i></i> <span class="dock">BREAKWATER</span><a class="reel" href="./trailer.html"><svg viewBox="0 0 12 14" width="11" height="13" fill="currentColor" aria-hidden="true"><path d="M1 1 11 7 1 13Z"/></svg> TRAILER</a></div>
+      <div class="r43-meta"><a class="r43-follow" href="https://x.com/That1AiGuy" aria-label="Follow @That1AiGuy on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2h3.2l-7.2 8.3L23.4 22h-6.6l-5.2-7-6.2 7H2.1l7.9-9L1.8 2h6.8l4.7 6.3zm-1 18h1.9L7.6 3.9H5.5z" fill="currentColor"/></svg><span>Follow</span> <b>@That1AiGuy</b></a><div id="career"><svg viewBox="0 0 36 39" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 7 18 2 33 7V25L18 36 3 25Z" stroke-width="1.6"/><path d="m8 14 10 6 10-6M8 21l10 6 10-6"/></svg><div><strong id="level">Level 01</strong><span id="rank-xp">0 XP</span><div><i id="level-bar"></i></div></div></div>
+    </div></header>
+    <main>
+      <h1>RANGE<span>43</span></h1>
+      <div id="load" role="progressbar" aria-label="Loading game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <div class="op-list">
+        <button class="btn op-choice primary" id="go-tdm" disabled>
+          <svg viewBox="0 0 32 32"><path d="M15 6 8 2 2 6v8l6 4 7-4zm2 0 7-4 6 4v8l-6 4-7-4zM9 19l7-4 7 4v8l-7 4-7-4z"/></svg>
+          <div>Team Deathmatch<small>6v6 bots · First to 50 eliminations</small></div>
+        </button>
+        <button class="btn op-choice" id="go-relay" disabled>
+          <svg viewBox="0 0 32 32"><path d="m16 2 14 14-14 14L2 16z"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1"/></svg>
+          <div>Relay <em>NEW</em><small>6v6 bots · Hold each zone · First to 100</small></div>
+        </button>
+        <button class="btn op-choice" id="go-mission" disabled>
+          <svg viewBox="0 0 32 32"><path d="M4 5l12-3 12 3v13l-12 12L4 18zM9 12l7 6 7-6M9 7l7 6 7-6"/></svg>
+          <div>Last Light<small>Solo mission · Clear Yard 7 and ring the bell</small></div>
+        </button>
+        <div class="op-mini"><button class="btn" id="go-free" disabled><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9"/></svg>Free range</button>
+        <button class="btn" id="go-drill" disabled><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4 3M12 2h8m-4 0v5m8 3 3-3"/></svg>45s drill</button></div>
+      </div>
+      <div class="op-nav"><button class="btn op-link" id="setup-open"><svg viewBox="0 0 24 24"><path d="M1 5h5m4 0h13M1 12h13m4 0h5M1 19h5m4 0h13"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></svg>Loadout &amp; settings</button><button class="btn op-link" id="keys-open">Controls</button><button class="btn op-link" id="go-credits">Credits</button><a class="op-code" href="https://github.com/Toltecs101/range43" target="_blank" rel="noopener noreferrer">Source</a></div>
+    </main>
+    <footer><div id="deploy-info">Loading</div><p class="fine pad-status" hidden></p><div class="op-task"><strong id="task-label">Field order</strong><span id="task-info"></span></div></footer>
+  </div>
+</div>
+<div class="overlay op-sub" id="setup" hidden>
+  <div class="card">
+    <div class="kicker">Breakwater</div><h2>Match setup</h2>
+    <div class="setting"><label for="choose-kit">Start with</label><select id="choose-kit"></select></div>
+    <div class="setting"><label for="choose-skin">Finish</label><select id="choose-skin"></select></div>
+    <div class="setting"><label for="choose-sky">Dock weather</label><select id="choose-sky"><option value="sun">Clear daylight</option><option value="storm">Evening storm</option></select></div>
+    <div class="setting"><label for="choose-diff">6v6 difficulty</label><select id="choose-diff"><option value="0">Recruit</option><option value="1">Regular</option><option value="2">Veteran</option></select></div>
+    <div id="settings-home"></div>
+    <div id="personal-bests"><span>Best match <b id="t-best">–</b></span><span>Last Light <b id="m-best">–</b></span><span>Drill <b id="best">–</b></span></div>
+    <p class="fine" id="m-rank" hidden></p>
+    <button class="btn primary" id="setup-back">Done</button>
+  </div>
+</div>
+<div class="overlay op-sub" id="help" hidden>
+  <div class="card">
+    <div class="kicker">Range 43</div><h2>Controls</h2>
+    <p class="fine pad-status" hidden></p>
+    <dl class="keys" id="keys-touch">
+      <div><dt>Move</dt><dd>Drag the left stick to its edge to sprint.</dd></div>
+      <div><dt>Look</dt><dd>Drag on the right. You can drag while firing.</dd></div>
+      <div><dt>Slide</dt><dd>Tap while sprinting.</dd></div>
+      <div><dt>Swap</dt><dd>Cycle through eight weapons.</dd></div>
+      <div><dt>More •••</dt><dd>Inspect, check or change finish.</dd></div>
+      <div><dt>Streaks</dt><dd>Tap a lit streak icon to call it in.</dd></div>
+    </dl>
+    <dl class="keys" id="keys-desk">
+      <div><dt>W A S D</dt><dd>Move</dd></div><div><dt>Shift / Ctrl</dt><dd>Sprint / slide</dd></div>
+      <div><dt>Mouse</dt><dd>Look · click to lock</dd></div><div><dt>Left / right click</dt><dd>Fire / aim</dd></div>
+      <div><dt>R / F / G</dt><dd>Reload / inspect / check</dd></div><div><dt>1 – 8 / wheel</dt><dd>Switch weapon</dd></div>
+      <div><dt>Z / X / C</dt><dd>Call in a streak</dd></div><div><dt>V / Tab / P</dt><dd>Finish / scoreboard / pause</dd></div>
+    </dl>
+    <dl class="keys" id="keys-pad" hidden>
+      <div><dt>Left stick · L3</dt><dd>Move · sprint</dd></div><div><dt>Right stick</dt><dd>Look</dd></div>
+      <div><dt>RT · LT</dt><dd>Fire · aim</dd></div><div><dt>X · Y · B</dt><dd>Reload · swap · slide</dd></div>
+      <div><dt>D-pad ↓ / A</dt><dd>Select / use streak</dd></div><div><dt>Menu</dt><dd>Pause</dd></div>
+    </dl>
+    <p class="lede"><b>Surge</b> Chain two eliminations within 3.6 seconds in either 6v6 mode to recover 20 health, refresh your slide and sprint faster. Keep the chain going to renew the boost.</p>
+    <p class="lede"><b>Relay</b> awards a point per second to the only team inside the circle. When both teams are inside, the clock keeps ticking but scoring stops. Follow the diamond when the zone moves every 40 seconds.</p>
+    <p class="lede"><b>Last Light</b> gives you three plates to clear three blocks. Spare anyone with raised hands. Ring the bell at the end.</p>
+    <button class="btn primary" id="help-back">Back</button>
+  </div>
+</div>
+<div class="overlay" id="credits" hidden>
+  <div class="card">
+    <div class="kicker">Credits</div>
+    <h2>Range 43</h2>
+    <dl class="credits"><div><dt>Game updates</dt><dd><a class="r43-follow" href="https://x.com/That1AiGuy" aria-label="Follow @That1AiGuy on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2h3.2l-7.2 8.3L23.4 22h-6.6l-5.2-7-6.2 7H2.1l7.9-9L1.8 2h6.8l4.7 6.3zm-1 18h1.9L7.6 3.9H5.5z" fill="currentColor"/></svg><span>Follow</span> <b>@That1AiGuy</b></a></dd></div>
+      <div><dt>Open source</dt><dd>Original game code is available under the <a href="./LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT license</a>. Media and third-party components have separate terms. <a class="source-url" href="https://github.com/Toltecs101/range43" target="_blank" rel="noopener noreferrer">Get the source code</a></dd></div>
+      <div><dt>Pistol · Pistol 43</dt><dd>“FPS pistol animations” (<a href="https://skfb.ly/ox8BM" target="_blank" rel="noopener noreferrer">skfb.ly/ox8BM</a>) by Cransh is licensed under Creative Commons Attribution (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).<br>“Pistol 43 Tactical | FPS Animations” by Vlasov Daniil is licensed under Creative Commons Attribution (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</dd></div>
+      <div><dt>AK-47 · AKM</dt><dd>“AKM reload animation” (<a href="https://skfb.ly/pzoKr" target="_blank" rel="noopener noreferrer">skfb.ly/pzoKr</a>) by Vlasov Daniil is licensed under Creative Commons Attribution (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</dd></div>
+      <div><dt>Sci-fi soldier</dt><dd>“Sci-Fi Soldier / Futuristic Combat Trooper” (<a href="https://skfb.ly/pw7LH" target="_blank" rel="noopener noreferrer">skfb.ly/pw7LH</a>) by ART_LOLL is licensed under Creative Commons Attribution (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</dd></div>
+      <div><dt>Scorestreaks · hitmarker sounds · sliding · enemies</dt><dd>@Benjoslocos on X (<a href="https://x.com/Benjoslocos" target="_blank" rel="noopener noreferrer">x.com/Benjoslocos</a>).</dd></div>
+      <div><dt>DEAD ORBIT</dt><dd>The Team Deathmatch soldiers and their guns, the killstreaks and the dock textures come from DEAD ORBIT by VOIDMONKX, based on Riposte: Frontline by BenDBSS (MIT licence, Copyright © 2026 BenDBSS). The game's sounds, in every mode, come from DEAD ORBIT's sound bank; the M590A1's own are cut from two CC0 sets on OpenGameArt, The Free Firearm Sound Library and zer0_sol's Shotgun Reload Sound effects. Soldier movement in this build is procedural. Choreographed footage in the trailer uses Mixamo (Adobe) motion clips. Textures: Poly Haven and ambientCG (CC0).</dd></div>
+      <div><dt>Announcer voice</dt><dd>The English reference voice is LibriTTS-R (<a href="https://www.openslr.org/141/" target="_blank" rel="noopener noreferrer">openslr.org/141</a>) extract 2803_154320_000003_000001 (Y. Koizumi et al., Google, 2023), a LibriVox reading, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. The voice model imitates only its timbre.</dd></div>
+      <div><dt>Breakwater edition</dt><dd>Original menu and sky artwork, Night Shift adaptive score, processed radio calls, hit sounds, weather, player materials, Relay, character animation and offline lighting cache added for this edition. Original credits follow.</dd></div><div><dt>Engine · fonts</dt><dd>three.js r147 (MIT licence, © three.js authors). Barlow Condensed and Saira Stencil One (SIL Open Font License 1.1).</dd></div>
+      <div><dt>Made for Range 43</dt><dd>Breakwater, Yard 7 and the storm are generated in your browser; the M4A1, MP5, SCAR-H, M590A1 shotgun, MK 13 MOD 7 sniper rifle and M249 machine gun, and the Nebula and Abyss camos, were made for the game. The pistol and AKM models above were converted and adapted for the browser.</dd></div>
+    </dl>
+    <div class="row"><button class="btn primary" id="credits-back">Back</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="pause" hidden>
+  <div class="card">
+    <div class="kicker">Paused</div>
+    <h2>Range 43</h2>
+    <div class="row">
+      <button class="btn primary" id="p-resume">Resume</button>
+      <button class="btn" id="p-paper">Fresh paper<small>Clear the bullet holes</small></button>
+    </div>
+    <div class="row">
+      <button class="btn" id="p-tdm">Team Deathmatch</button><button class="btn" id="p-relay">Relay</button>
+      <button class="btn" id="p-mission">Last Light<small>Restart the mission</small></button>
+      <button class="btn" id="p-free">Free range</button>
+      <button class="btn" id="p-drill">45-second drill</button>
+    </div>
+    <p class="fine pad-status" hidden></p>
+    <div id="settings-match"><div id="mix-controls"><div class="setting"><label for="sens">Look speed</label><input type="range" id="sens" min="0.4" max="2.2" step="0.05" value="1"><output id="sens-out">1.00×</output></div>
+    <div class="setting"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.9"><output id="vol-out">90%</output></div>
+    <div class="setting"><label for="gfx">Graphics</label><select id="gfx"><option value="auto">Auto</option><option value="high">Cinematic</option><option value="low">Performance</option></select></div>
+    <div class="setting"><label for="score-vol">Music</label><input id="score-vol" type="range" min="0" max="1" step=".01"><output id="score-out"></output></div>
+    <div class="setting"><label for="radio-check">Announcer</label><select id="radio-check"><option value="on">On</option><option value="off">Off</option></select><button id="sample-vo">Test UAV</button></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="overlay" id="debrief" hidden>
+  <div class="card">
+    <div class="kicker" id="d-kicker">Last Light</div>
+    <h2 id="d-title"></h2>
+    <p class="lede" id="d-line"></p><a class="r43-follow" href="https://x.com/That1AiGuy" aria-label="Follow @That1AiGuy on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2h3.2l-7.2 8.3L23.4 22h-6.6l-5.2-7-6.2 7H2.1l7.9-9L1.8 2h6.8l4.7 6.3zm-1 18h1.9L7.6 3.9H5.5z" fill="currentColor"/></svg><span>Follow</span> <b>@That1AiGuy</b></a>
+    <div id="op-xp" class="kicker" hidden></div>
+<div class="res" id="d-res"></div>
+    <div id="d-rank"><div id="d-rank-row"><b id="d-rank-name"></b><span id="d-rank-xp"></span></div><div id="d-rank-bar"><i></i></div><p class="fine" id="d-unlock" hidden></p></div>
+    <div class="row">
+      <button class="btn primary" id="d-again">Run it again<small id="d-again-s"></small></button>
+      <button class="btn" id="d-free">Free range</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="results" hidden>
+  <div class="card">
+    <div class="kicker">Drill complete</div>
+    <h2 id="r-title">45-second drill</h2>
+    <div class="res">
+      <div class="big"><b id="r-score">0</b><span id="r-best">Score</span></div>
+      <div><b id="r-hits">0</b><span>Hits</span></div>
+      <div><b id="r-shots">0</b><span>Shots</span></div>
+      <div><b id="r-acc">0%</b><span>Accuracy</span></div>
+      <div><b id="r-host">0</b><span>Hostiles down</span></div>
+      <div><b id="r-heads">0</b><span>Headshots</span></div>
+      <div><b id="r-civ">0</b><span>No-shoots hit</span></div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="r-again">Run it again</button>
+      <button class="btn" id="r-free">Free range</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="game.js?v=surge"></script>
+

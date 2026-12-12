@@ -1,0 +1,88 @@
+RANGE 43 — CREDITS
+==================
+
+The same credits are in the game: main menu > Credits.
+
+
+MODELS AND ANIMATIONS (Creative Commons Attribution 4.0)
+--------------------------------------------------------
+
+Pistol and Pistol 43
+  "FPS pistol animations" (https://skfb.ly/ox8BM) by Cransh is licensed under
+  Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+  "Pistol 43 Tactical | FPS Animations" by Vlasov Daniil is licensed under
+  Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+
+AK-47 / AKM
+  "AKM reload animation" (https://skfb.ly/pzoKr) by Vlasov Daniil is licensed under
+  Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+
+Sci-fi soldier
+  "Sci-Fi Soldier / Futuristic Combat Trooper" (https://skfb.ly/pw7LH) by ART_LOLL is
+  licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+
+The pistol and AKM models were converted and adapted to run in the browser.
+
+
+SCORESTREAKS, HITMARKER SOUNDS, SLIDING AND ENEMIES
+---------------------------------------------------
+
+@Benjoslocos on X (https://x.com/Benjoslocos)
+
+
+DEAD ORBIT
+----------
+
+The Team Deathmatch soldiers and their guns, the killstreaks and the dock textures come from
+DEAD ORBIT by VOIDMONKX, which is based on Riposte: Frontline by BenDBSS, under the MIT licence
+(Copyright (c) 2026 BenDBSS; full text in Riposte-Frontline-MIT.txt).
+
+Sounds: the game's sounds, in every mode, come from DEAD ORBIT's sound bank.
+The M590A1's sounds are cut from two CC0 (public domain) sets on OpenGameArt: its reports from
+The Free Firearm Sound Library (Mossberg and Benelli Nova 12-gauge recordings, with a synthesised
+low end added), its pump and shell loading from "Shotgun Reload Sound effects" by zer0_sol
+(https://opengameart.org/content/shotgun-reload-sound-effects).
+Soldier animations: Mixamo (Adobe), baked for DEAD ORBIT.
+Textures: Poly Haven and ambientCG (CC0).
+
+Announcer: the English reference voice is LibriTTS-R (https://www.openslr.org/141/) extract
+2803_154320_000003_000001 (Y. Koizumi et al., Google, 2023), a LibriVox reading, licensed
+CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). The voice model imitates only its
+timbre.
+
+
+ENGINE AND FONTS
+----------------
+
+three.js r147, MIT licence, Copyright (c) 2010-2022 three.js authors
+  (three.js-MIT.txt)
+Barlow Condensed, Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1
+  (BarlowCondensed-OFL.txt)
+Saira Stencil One, Copyright 2019 The Saira Stencil Project Authors, SIL Open Font License 1.1
+  (SairaStencilOne-OFL.txt)
+
+
+MADE FOR RANGE 43
+-----------------
+
+Breakwater, Yard 7 and the storm are generated in the browser. The M4A1, MP5, SCAR-H, M590A1 and
+the Nebula and Abyss camos were made for the game.
+
+BREAKWATER EDITION
+------------------
+
+The original Range 43 project and all the credits above are retained.
+This edition adapts the player materials, rig motion, bot locomotion, lighting,
+hit effects, radio processing, in-game interface, game rules and sound mix.
+Its radio callouts use the English recordings bundled with the supplied game.
+Night Shift is an original adaptive Web Audio composition. The menu artwork
+and cloud panorama are original AI-generated assets for this edition.
+The static reflection maps are precomputed from the game's own scenes.
+
+SOURCE RELEASE
+--------------
+The original Range 43 software and documentation are available under the
+MIT license in LICENSE.txt. Existing licenses apply to the third-party
+code. The software license does not cover media or model data, including
+embedded assets. The playable edition uses procedural bot animation.
+The trailer includes baked Mixamo clips.
